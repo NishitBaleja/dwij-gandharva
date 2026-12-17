@@ -97,7 +97,7 @@ rows[0]?.classList.add('on');
 const paint = () => rows.forEach((r, i) => { const p = i === loaded && !aud.paused; r.classList.toggle('playing', p); const b = r.querySelector('.pb'); if (b) { b.querySelector('use').setAttribute('href', p ? '#pause' : '#play'); b.setAttribute('aria-label', (p ? 'Pause' : 'Play') + ' preview of ' + D.releases[i].title); } });
 rows.forEach((r, i) => { r.onmouseenter = () => aud.paused && show(i); const b = r.querySelector('.pb');
   if (b) b.onclick = () => { if (loaded === i && !aud.paused) return aud.pause(); stopTheka(); if (loaded !== i) { aud.src = D.releases[i].preview; loaded = i; } show(i); aud.play().catch(() => { loaded = -1; paint(); open(D.releases[i].link, '_blank', 'noopener'); }); }; });
-['play', 'pause', 'ended'].forEach(e => aud.addEventListener(e, paint));
+['play', 'pause', 'ended'].forEach(e => aud.addEventListener(e, () => { paint(); aud.paused ? BG.release('clip') : BG.hold('clip'); }));
 
 /* ---------- tabla synthesis ---------- */
 let ac, out, nz;
@@ -121,7 +121,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const flash = b => { const parts = BOL[b] || []; [['r', parts.some(p => 'NaTinTuTe'.includes(p))], ['l', parts.some(p => p === 'Ge' || p === 'Ka')]].forEach(([k, on]) => { if (!on) return; const d = $('#d' + k); d.classList.add('hit'); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.remove('hit')));
     if (!calm) { const r = document.createElementNS(NS, 'circle'), q = DR[k]; r.setAttribute('cx', q[0]); r.setAttribute('cy', q[1]); r.setAttribute('r', q[2]); r.setAttribute('class', 'rip'); r.style.transformOrigin = `${q[0]}px ${q[1]}px`; r.onanimationend = () => r.remove(); $('#ring').append(r); } });
   const k = $(`#bols [data-b="${b}"]`); if (k) { k.classList.add('hit'); setTimeout(() => k.classList.remove('hit'), 110); } };
-const strike = b => { audio(); const t = ac.currentTime + .005; BOL[b].forEach(p => V[p](t)); flash(b); };
+const strike = b => { BG.duck(); audio(); const t = ac.currentTime + .005; BOL[b].forEach(p => V[p](t)); flash(b); };
 $('#bols').innerHTML = STROKES.map(([b, k]) => `<button data-b="${b}">${b}<small>${k}</small></button>`).join('');
 $('#bols').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) strike(b.dataset.b); });
 $('#bols').addEventListener('click', e => { if (e.detail === 0) strike(e.target.closest('button').dataset.b); }); // keyboard
@@ -152,8 +152,8 @@ const sched = () => { while (next < ac.currentTime + .12) { const i = beat % seq
     const id = setTimeout(() => { pend.delete(id); $$('.mt').forEach((m, j) => m.classList.toggle('on', j === i)); $('#now').textContent = b; flash(b); }, Math.max(0, (t - ac.currentTime) * 1000)); pend.add(id);
     beat++; next += 60 / +$('#bpm').value; } };
 const goUI = p => { $('#go use').setAttribute('href', p ? '#pause' : '#play'); $('#go span').textContent = p ? 'Stop' : 'Play theka'; };
-function startTheka() { audio(); aud.pause(); beat = 0; next = ac.currentTime + .08; timer = setInterval(sched, 30); sched(); goUI(true); }
-function stopTheka() { if (!timer) return; clearInterval(timer); timer = 0; pend.forEach(clearTimeout); pend.clear(); $$('.mt').forEach(m => m.classList.remove('on')); $('#now').textContent = taal; goUI(false); }
+function startTheka() { BG.hold('theka'); audio(); aud.pause(); beat = 0; next = ac.currentTime + .08; timer = setInterval(sched, 30); sched(); goUI(true); }
+function stopTheka() { if (!timer) return; clearInterval(timer); timer = 0; pend.forEach(clearTimeout); pend.clear(); BG.release('theka'); $$('.mt').forEach(m => m.classList.remove('on')); $('#now').textContent = taal; goUI(false); }
 $('#go').onclick = () => timer ? stopTheka() : startTheka();
 $('#bpm').oninput = e => $('#bpmo').textContent = e.target.value;
 buildRing();
@@ -170,8 +170,8 @@ strip.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 
 strip.onclick = e => { const b = e.target.closest('.vc'); if (!b) return; aud.pause(); const id = b.dataset.id;
   // YouTube refuses embeds on file:// pages, so open the video itself there
   if (!location.protocol.startsWith('http')) return void open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener');
-  dlg.lastElementChild.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Performance video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; dlg.showModal(); };
-dlg.onclick = e => (e.target === dlg || e.target.tagName === 'BUTTON') && dlg.close(); dlg.onclose = () => dlg.lastElementChild.innerHTML = '';
+  dlg.lastElementChild.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Performance video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; dlg.showModal(); BG.hold('video'); };
+dlg.onclick = e => (e.target === dlg || e.target.tagName === 'BUTTON') && dlg.close(); dlg.onclose = () => { dlg.lastElementChild.innerHTML = ''; BG.release('video'); };
 strip.style.scrollSnapType = 'none'; strip.scrollLeft = Math.max(0, (vcs[2]?.offsetLeft || 0) - strip.offsetLeft - (strip.clientWidth - (vcs[2]?.offsetWidth || 0)) / 2); strip.style.scrollSnapType = ''; focusStrip();
 
 /* ---------- journey: particle years ---------- */

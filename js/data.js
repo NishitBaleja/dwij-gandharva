@@ -13,6 +13,10 @@ window.SITE = {
     spotify: ""
   },
 
+  // Background music. file khaali ho to neeche ke releases ke preview baari-baari bajte hain.
+  // Sir ki poori recording mile to mp3 ko assets/audio/ me daalo aur yahan likho: "assets/audio/raag.mp3"
+  music: { file: "", title: "", volume: 0.55 },
+
   statement:
     "Dwij Gandharva began the tabla as a child prodigy under Pt. Pushkar Shreedhar. Today he carries that training from solo recitals to sitar baithaks to his own recordings, with Vadodara as home.",
 
