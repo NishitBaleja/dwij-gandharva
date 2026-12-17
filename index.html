@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#ff6200">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23ff4d00'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M12 12a8 8 0 1 0 0 16 8 8 0 0 0 0-16m0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6M27 10a10 10 0 1 0 0 20 10 10 0 0 0 0-20m2 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/img/tabla.webp" fetchpriority="high">
-<script>history.scrollRestoration="manual";if(location.hash.length<2)scrollTo(0,0)</script>
-<link rel="stylesheet" href="css/style.css?v=5">
+<script>/* every load and refresh opens on the hero */history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)</script>
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body class="loading">
 <a class="skip" href="#about">Skip to content</a>
@@ -48,7 +48,7 @@
 <section id="about" class="about">
   <canvas class="dither" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="say"><p id="statement"></p><img src="assets/img/portrait.jpg" width="900" height="693" loading="lazy" alt="Portrait of Dwij Gandharva with his tabla"></div>
+    <div class="say"><p id="statement"></p><img src="assets/img/kaydaemotion.jpg" width="1000" height="1000" loading="lazy" alt="Portrait of Dwij Gandharva with his tabla"></div>
     <div class="train"><h2>Training <b lang="hi">तालीम</b></h2><dl id="training"></dl></div>
   </div>
   <div class="stage"><p class="wrap">Has shared the stage with</p><div class="mq" id="mq"></div></div>
@@ -99,9 +99,9 @@
 
 <dialog id="vid"><button aria-label="Close video">Close</button><div></div></dialog>
 <noscript><style>#loader{display:none}body{overflow:auto!important}</style></noscript>
-<script src="js/data.js?v=5"></script>
-<script src="js/music.js?v=5"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/data.js?v=6"></script>
+<script src="js/music.js?v=6"></script>
+<script src="js/main.js?v=6"></script>
 <!-- hero3d: on again when the tabla video is ready -->
 </body>
 </html>

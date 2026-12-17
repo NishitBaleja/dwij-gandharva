@@ -59,12 +59,12 @@ $('#yr').textContent = new Date().getFullYear();
   }
   const finish = () => { if (done) return; done = true;
     L.style.setProperty('--s', Math.ceil(Math.hypot(innerWidth, innerHeight) / 140)); L.classList.add('open');
-    setTimeout(() => { L.classList.add('gone'); document.body.classList.remove('loading'); if (location.hash.length < 2) scrollTo({ top: 0, behavior: 'instant' }); else document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, calm ? 50 : 850);
+    setTimeout(() => { L.classList.add('gone'); document.body.classList.remove('loading'); scrollTo({ top: 0, behavior: 'instant' }); }, calm ? 50 : 850);
     setTimeout(() => L.remove(), 1700); };
   let n = -1;
   const tick = now => { const t = (now - t0) / 1000, i = Math.floor((t - .45) / .48);
     if (i > n && i < 4) { n = i; hit = t; bols.forEach((b, j) => b.classList.toggle('on', j <= i)); }
-    draw(t); if (t > 2.55 && (pic.complete || t > 9)) finish(); if (L.isConnected) requestAnimationFrame(tick); };
+    if (!done && scrollY) scrollTo({ top: 0, behavior: 'instant' }); draw(t); if (t > 2.55 && (pic.complete || t > 9)) finish(); if (L.isConnected) requestAnimationFrame(tick); };
   requestAnimationFrame(tick); L.onclick = finish; if (calm) finish();
   setTimeout(finish, 10000); // rAF throttled (background tab)
 })();
@@ -75,6 +75,9 @@ const setMenu = o => { document.body.classList.toggle('mopen', o); burger.setAtt
 burger.onclick = () => setMenu(!document.body.classList.contains('mopen'));
 menu.onclick = e => e.target.closest('a') && setMenu(false);
 addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+
+// section links scroll without writing #section into the address, so a refresh always starts at the hero
+document.addEventListener('click', e => { const l = e.target.closest('a[href^="#"]'); if (!l) return; e.preventDefault(); const to = document.querySelector('main ' + l.hash) || $(l.hash); to?.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' }); });
 
 /* ---------- reveals ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' });
