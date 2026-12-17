@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dwij Gandharva, tabla artist from Vadodara</title>
+<meta name="description" content="Dwij Gandharva is a tabla artist from Vadodara, India. Listen to his releases, watch performances and play a tabla in your browser.">
+<meta property="og:title" content="Dwij Gandharva, tabla artist">
+<meta property="og:image" content="https://nishitbaleja.github.io/dwij-gandharva/assets/img/kaydaemotion.jpg">
+<meta name="theme-color" content="#ff6200">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23ff4d00'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M12 12a8 8 0 1 0 0 16 8 8 0 0 0 0-16m0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6M27 10a10 10 0 1 0 0 20 10 10 0 0 0 0-20m2 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+<a class="skip" href="#about">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 24"><path fill="currentColor" fill-rule="evenodd" d="M8 4a8 8 0 1 0 0 16A8 8 0 0 0 8 4m0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6M28.5 .5a11.5 11.5 0 1 0 0 23 11.5 11.5 0 0 0 0-23m2.5 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9"/></symbol>
+  <symbol id="arr" viewBox="0 0 20 20"><path d="M5 15 15 5M6.5 5H15v8.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="play" viewBox="0 0 20 20"><path d="M6 3.5v13l11-6.5z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 20 20"><path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" fill="currentColor"/></symbol>
+</svg>
+
+<div id="loader" role="status" aria-label="Loading">
+  <div class="ld-fill"></div>
+  <canvas id="ld-gl" width="560" height="560"></canvas>
+  <p class="ld-bol" aria-hidden="true"><span>Dha</span><span>Dhin</span><span>Dhin</span><span>Dha</span></p>
+</div>
+
+<header id="nav">
+  <a class="chip brand" href="#top" aria-label="Dwij Gandharva, top"><svg><use href="#mark"/></svg><span>Dwij Gandharva</span></a>
+  <div class="chip right"><a class="connect" href="#contact">Connect</a>
+  <button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button></div>
+</header>
+<nav id="menu" inert>
+  <a href="#about">About</a><a href="#music">Music</a><a href="#play">Play the tabla</a><a href="#watch">Watch</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <div class="fig"><img src="assets/img/hero.webp" width="1400" height="640" alt="Dwij Gandharva bent over his tabla, mid-performance"></div>
+  <div class="hd"><p>Tabla artist</p><h1 aria-label="Dwij Gandharva"><span>Dwij</span> <span>Gandharva</span></h1></div>
+  <ul class="foot"><li>Based in Vadodara, Gujarat</li><li>Solo, accompaniment &amp; recordings</li><li>Bal Shree, 2009</li></ul>
+</section>
+
+<section id="about" class="about">
+  <canvas class="dither" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="say"><p id="statement"></p><img src="assets/img/portrait.jpg" width="900" height="693" loading="lazy" alt="Portrait of Dwij Gandharva with his tabla"></div>
+    <div class="train"><h2>Training <b lang="hi">तालीम</b></h2><dl id="training"></dl></div>
+  </div>
+  <div class="stage"><p class="wrap">Has shared the stage with</p><div class="mq" id="mq"></div></div>
+</section>
+
+<section id="music" class="music wrap">
+  <div class="top"><h2>Music <b lang="hi">संगीत</b></h2><p class="lead">His own recordings, built around the tabla</p></div>
+  <div class="rel"><div class="covers" id="covers"></div><ol id="releases"></ol></div>
+  <audio id="aud" preload="none"></audio>
+</section>
+
+<section id="play" class="play">
+  <div class="wrap pgrid">
+    <div class="ptext">
+      <h2>Play the tabla <b lang="hi">ताल</b></h2>
+      <p>Strike the drums, or choose a taal and let the theka run. Each matra lights up as it lands.</p>
+      <div class="taals" id="taals" role="group" aria-label="Taal"></div>
+      <div class="ctl"><button id="go"><svg><use href="#play"/></svg><span>Play theka</span></button>
+        <label for="bpm">Tempo <output id="bpmo">140</output><input id="bpm" type="range" min="60" max="320" value="140"></label></div>
+      <div class="bols" id="bols" role="group" aria-label="Strokes"></div>
+    </div>
+    <div class="ring"><svg id="ring" viewBox="0 0 640 640" role="img" aria-label="Tabla seen from above inside a circle of beats"></svg></div>
+  </div>
+</section>
+
+<section id="watch" class="watch"><div class="panel">
+  <h2 aria-label="Dwij live"><span>DWIJ</span><img src="assets/img/videos/IYlZePmPSxw.jpg" alt=""><span>LIVE</span></h2>
+  <div class="strip" id="strip" tabindex="0" aria-label="Performance videos"></div>
+  <div class="sctl"><p id="scount"></p><button data-d="-1" aria-label="Previous video">←</button><button data-d="1" aria-label="Next video">→</button></div>
+</div></section>
+
+<section id="journey" class="journey"><div class="pin">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="arc" id="arc" aria-hidden="true"></div>
+  <h2>Journey <b lang="hi">यात्रा</b></h2>
+  <ol id="steps"></ol>
+</div></section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>For concerts, collaborations and tabla, get in touch.</h2>
+    <div class="links" id="links"></div>
+  </div>
+  <p class="big" aria-hidden="true"></p>
+  <footer class="wrap"><span>© <i id="yr"></i> Dwij Gandharva</span><span>Vadodara, India</span><a href="#top">Back to top</a></footer>
+</section>
+</main>
+
+<dialog id="vid"><button aria-label="Close video">Close</button><div></div></dialog>
+<noscript><style>#loader{display:none}body{overflow:auto!important}</style></noscript>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
