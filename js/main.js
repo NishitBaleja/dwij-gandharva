@@ -11,7 +11,7 @@ $('#statement').innerHTML = D.statement.split(' ').map(w => `<span class="${keys
 $('#training').innerHTML = D.training.map(t => `<div><dt>${esc(t.who)}</dt><dd>${esc(t.what)}</dd></div>`).join('');
 const names = D.sharedStage.map(n => `<span>${esc(n)}</span>`).join('');
 $('#mq').innerHTML = names + names.replace(/<span/g, '<span aria-hidden="true"');
-$('#covers').innerHTML = D.releases.map((r, i) => `<img src="${esc(r.cover)}" alt="Cover of ${esc(r.title)}" class="${i ? '' : 'on'}">`).join('');
+$('#covers').innerHTML = D.releases.map((r, i) => `<img src="${esc(r.cover)}" alt="Cover of ${esc(r.title)}" loading="lazy" class="${i ? '' : 'on'}">`).join('');
 $('#releases').innerHTML = D.releases.map(r => `<li>${r.preview ? `<button class="pb" aria-label="Play preview of ${esc(r.title)}">${use('play')}</button>` : '<i></i>'}
  <div><h3>${esc(r.title)}</h3><p>${[r.with, r.year, r.length].filter(Boolean).map(esc).join(', ')}</p></div>
  <a class="ext" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Open ${esc(r.title)} on Apple Music">${use('arr')}</a><i class="bar"></i></li>`).join('');
@@ -29,7 +29,7 @@ $('#yr').textContent = new Date().getFullYear();
 /* ---------- loader: liquid drum icon ---------- */
 (() => {
   const L = $('#loader'), cv = $('#ld-gl'), gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true }), bols = [...L.querySelectorAll('.ld-bol span')];
-  let t0 = performance.now(), hit = -9, done = false, draw = () => {};
+  const pic = $('.rig img'); let t0 = performance.now(), hit = -9, done = false, draw = () => {};
   if (gl) {
     const sh = (ty, s) => { const o = gl.createShader(ty); gl.shaderSource(o, s); gl.compileShader(o); return o; };
     const p = gl.createProgram();
@@ -59,14 +59,14 @@ $('#yr').textContent = new Date().getFullYear();
   }
   const finish = () => { if (done) return; done = true;
     L.style.setProperty('--s', Math.ceil(Math.hypot(innerWidth, innerHeight) / 140)); L.classList.add('open');
-    setTimeout(() => { L.classList.add('gone'); document.body.classList.remove('loading'); if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, calm ? 50 : 850);
+    setTimeout(() => { L.classList.add('gone'); document.body.classList.remove('loading'); if (location.hash.length < 2) scrollTo({ top: 0, behavior: 'instant' }); else document.getElementById(location.hash.slice(1))?.scrollIntoView(); }, calm ? 50 : 850);
     setTimeout(() => L.remove(), 1700); };
   let n = -1;
   const tick = now => { const t = (now - t0) / 1000, i = Math.floor((t - .45) / .48);
     if (i > n && i < 4) { n = i; hit = t; bols.forEach((b, j) => b.classList.toggle('on', j <= i)); }
-    draw(t); if (t > 2.55) finish(); if (L.isConnected) requestAnimationFrame(tick); };
+    draw(t); if (t > 2.55 && (pic.complete || t > 9)) finish(); if (L.isConnected) requestAnimationFrame(tick); };
   requestAnimationFrame(tick); L.onclick = finish; if (calm) finish();
-  setTimeout(finish, 4500); // rAF throttled (background tab)
+  setTimeout(finish, 10000); // rAF throttled (background tab)
 })();
 
 /* ---------- nav ---------- */
@@ -157,7 +157,7 @@ function stopTheka() { if (!timer) return; clearInterval(timer); timer = 0; pend
 $('#go').onclick = () => timer ? stopTheka() : startTheka();
 $('#bpm').oninput = e => $('#bpmo').textContent = e.target.value;
 buildRing();
-let playIn = false; new IntersectionObserver(es => { playIn = es[0].isIntersecting; if (!playIn) stopTheka(); }, { threshold: .15 }).observe($('#play'));
+let playIn = false; new IntersectionObserver(es => { playIn = es[0].isIntersecting; if (!playIn) stopTheka(); }, { threshold: .15 }).observe($('#tabla'));
 addEventListener('keydown', e => { if (!playIn || e.repeat || e.metaKey || e.ctrlKey || e.altKey || document.body.classList.contains('mopen')) return; const b = { j: 'Na', k: 'Tin', l: 'Te', f: 'Ge', d: 'Ka' }[e.key.toLowerCase()]; if (b) strike(b); else if (e.key === ' ' && !e.target.closest('button,a,input')) { e.preventDefault(); strike('Dha'); } });
 
 /* ---------- videos ---------- */
@@ -178,7 +178,7 @@ strip.style.scrollSnapType = 'none'; strip.scrollLeft = Math.max(0, (vcs[2]?.off
 const jy = $('#journey'), dc = $('#dots'), jx = dc.getContext('2d'), steps = $$('#steps li'), yrs = $$('#arc span'); let pts = [], shapes = [], ji = -1;
 jy.style.height = (D.journey.length * 75 + 60) + 'vh';
 const buildDots = () => { const r = Math.min(devicePixelRatio || 1, 2); const w = dc.clientWidth, h = dc.clientHeight; dc.width = w * r; dc.height = h * r; jx.setTransform(r, 0, 0, r, 0, 0);
-  const n = small() ? 2200 : 5200, o = document.createElement('canvas'); o.width = w; o.height = h; const g = o.getContext('2d', { willReadFrequently: true });
+  const n = innerWidth <= 600 ? 2200 : 5200, o = document.createElement('canvas'); o.width = w; o.height = h; const g = o.getContext('2d', { willReadFrequently: true });
   shapes = D.journey.map(j => { g.clearRect(0, 0, w, h); g.font = `${Math.min(w * .58, h * .62)}px Anton, Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
     // two digits per line: big enough to read as a picture
     if (small()) { g.font = `${w * .42}px Anton, Impact, sans-serif`; g.fillText(j.year, w / 2, h * .55); } else { const s = Math.min(w * .5, h * .41); g.font = `${s}px Anton, Impact, sans-serif`; g.fillText(j.year.slice(0, 2), w * .69, h * .54 - s * .52); g.fillText(j.year.slice(2), w * .69, h * .54 + s * .56); }
@@ -186,7 +186,7 @@ const buildDots = () => { const r = Math.min(devicePixelRatio || 1, 2); const w 
     const q = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const k = Math.floor(Math.random() * s.length / 2) * 2; q[i * 2] = (s[k] || 0) + Math.random() * 5 - 1; q[i * 2 + 1] = (s[k + 1] || 0) + Math.random() * 5 - 1; } return q; });
   if (pts.length !== n) pts = Array.from({ length: n }, () => ({ x: w * .69 + (Math.random() - .5) * w * .7, y: Math.random() * h, s: .05 + Math.random() * .09, p: Math.random() * 6.3, v: Math.random() })); };
 const dots = (t, f) => { const w = dc.clientWidth, h = dc.clientHeight, i = Math.round(f), q = shapes[clamp(i, 0, shapes.length - 1)]; if (!q) return; const loose = Math.pow(Math.abs(f - i) * 2, 3) * 130; jx.clearRect(0, 0, w, h);
-  const z = small() ? 1.7 : 2.1; [['#ff6200', 0, .6], ['#e82b00', .6, .92], ['#fff2da', .92, 1]].forEach(([c, a, b]) => { jx.fillStyle = c; for (let k = 0; k < pts.length; k++) { const p = pts[k]; if (p.v < a || p.v >= b) continue; const tx = q[k * 2] + Math.cos(p.p + t * .9) * (1.5 + loose * p.v), ty = q[k * 2 + 1] + Math.sin(p.p * 1.7 + t) * (1.5 + loose * p.s * 9); p.x += (tx - p.x) * p.s; p.y += (ty - p.y) * p.s; jx.fillRect(p.x, p.y, z, z); } }); };
+  const z = innerWidth <= 600 ? 1.7 : w > 1200 ? 3 : 2.3; [['#ff6200', 0, .6], ['#e82b00', .6, .92], ['#fff2da', .92, 1]].forEach(([c, a, b]) => { jx.fillStyle = c; for (let k = 0; k < pts.length; k++) { const p = pts[k]; if (p.v < a || p.v >= b) continue; const tx = q[k * 2] + Math.cos(p.p + t * .9) * (1.5 + loose * p.v), ty = q[k * 2 + 1] + Math.sin(p.p * 1.7 + t) * (1.5 + loose * p.s * 9); p.x += (tx - p.x) * p.s; p.y += (ty - p.y) * p.s; jx.fillRect(p.x, p.y, z, z); } }); };
 document.fonts.load('40px Anton', '2019').catch(() => {}).then(buildDots); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(buildDots, 200); });
 
 /* ---------- scroll loop ---------- */

@@ -4,7 +4,7 @@
 const D = window.SITE, M = D.music || {}, btn = document.getElementById('snd'), hint = document.getElementById('hint');
 const list = M.file ? [{ src: M.file, title: M.title }] : D.releases.filter(r => r.preview).map(r => ({ src: r.preview, title: r.title }));
 const a = new Audio(), VOL = M.volume ?? .55, holds = new Set();
-a.preload = 'auto';
+a.preload = 'none'; // let the hero picture load first
 let i = 0, want = true, started = false, level = 0, ducked = 0, fails = 0;
 try { want = localStorage.getItem('sound') !== 'off'; } catch {}
 
