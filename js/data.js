@@ -39,7 +39,7 @@ window.SITE = {
     { title: "KaydaEmotion", with: "Solo", year: "2025", length: "2:13", cover: "assets/img/kaydaemotion.jpg",
       link: "https://music.apple.com/in/album/kaydaemotion-single/1849604917",
       preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/8b/46/c58b462c-c891-c811-0699-dd6b4cc01845/mzaf_14424769444830999337.plus.aac.p.m4a" },
-    { title: "Scenery", with: "Solo", year: "2025", length: "1:02", cover: "assets/img/scenery-full.jpg",
+    { title: "Scenery", with: "Solo", year: "2025", length: "1:02", cover: "assets/img/scenery-v2.jpg",
       link: "https://music.apple.com/in/album/scenery-single/1825773361",
       preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/f5/a0/31f5a08b-89e9-438d-2953-9e9bae72b0ad/mzaf_16409208897921940833.plus.aac.p.m4a" }
   ],
