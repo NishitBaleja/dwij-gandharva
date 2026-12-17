@@ -191,7 +191,7 @@ document.fonts.load('40px Anton', '2019').catch(() => {}).then(buildDots); let r
 
 /* ---------- scroll loop ---------- */
 let mx = 0, my = 0, ex = 0, ey = 0; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
-const nav = $('#nav'), fig = $('.fig img'), hd = $('.hd'), words = $$('#statement span'), st = $('#statement'), por = $('.say img'), big = $('.big'), bl = $$('.big span'), bars = $$('.bar');
+const nav = $('#nav'), fig = $('.rig'), hd = $('.hd'), words = $$('#statement span'), st = $('#statement'), por = $('.say img'), big = $('.big'), bl = $$('.big span'), bars = $$('.bar');
 const near = (e, p = 0) => { const r = e.getBoundingClientRect(); return r.bottom > -p && r.top < innerHeight + p ? r : null; };
 let lit = -1;
 const loop = now => { const t = now / 1000, y = scrollY, H = innerHeight; nav.classList.toggle('on', y > H * .86 || document.body.classList.contains('mopen'));
