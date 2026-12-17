@@ -20,6 +20,6 @@ const draw = () => { if (dead) return; if (vid.readyState >= 2 && !vid.paused) {
   if (seen) requestAnimationFrame(draw); };
 cv.addEventListener('webglcontextlost', stop);
 const go = src => { vid.src = src; new IntersectionObserver(es => { const s = es[0].isIntersecting; if (s) { vid.play().catch(() => {}); if (!seen || !on) { seen = true; requestAnimationFrame(draw); } } else { seen = false; vid.pause(); } }).observe(fig); };
-if (location.protocol.startsWith('http')) go('assets/video/hero-3d.mp4');
-else { const s = document.createElement('script'); s.src = 'js/hero3d-local.js'; s.onload = () => { const b = Uint8Array.from(atob(window.HERO3D), c => c.charCodeAt(0)); window.HERO3D = null; go(URL.createObjectURL(new Blob([b], { type: 'video/mp4' }))); }; document.body.append(s); }
+if (location.protocol.startsWith('http')) go('assets/video/hero-3d.mp4?v=2');
+else { const s = document.createElement('script'); s.src = 'js/hero3d-local.js?v=2'; s.onload = () => { const b = Uint8Array.from(atob(window.HERO3D), c => c.charCodeAt(0)); window.HERO3D = null; go(URL.createObjectURL(new Blob([b], { type: 'video/mp4' }))); }; document.body.append(s); }
 })();
